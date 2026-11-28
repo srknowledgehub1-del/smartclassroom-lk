@@ -87,8 +87,8 @@ footer{text-align:center;padding:25px;color:var(--muted)}.right{margin-left:auto
 <script>
 /* Paste only your Supabase Project URL and anon/publishable key below.
    NEVER paste a service_role key or any secret key into this public file. */
-const SUPABASE_URL = "";
-const SUPABASE_ANON_KEY = "";
+const SUPABASE_URL = "https://yvgiohzmseujfjwvhehl.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl2Z2lvaHptc2V1amZqd3ZoZWhsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4ODMxMDEsImV4cCI6MjExMTQ1OTEwMX0.VsMbRXRXm_Hg2tRHgdt6oyYaR7qqK-pG6O76KKgPlms";
 const configured = SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY.length > 20;
 const db = configured ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
 const $ = id => document.getElementById(id);
