@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b70">
+<title>SmartClassroom LK</title>
+<style>
+:root{--navy:#123b70;--blue:#2463a6;--gold:#f3bd50;--bg:#f3f6fb;--ink:#172235;--muted:#617087;--line:#dce4ef;--white:#fff;--red:#b42318;--green:#137547}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Sinhala",sans-serif}
+header{background:linear-gradient(120deg,#102e58,#2463a6);color:#fff;padding:16px max(16px,calc((100% - 1100px)/2))}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-size:1.25rem;font-weight:850}.brand b{color:var(--gold)}
+button,input,select,textarea{font:inherit}button{border:0;border-radius:10px;padding:10px 14px;background:var(--gold);font-weight:750;color:#182338;cursor:pointer}
+button.secondary{background:#e8eef7;color:var(--navy)}button.danger{background:#fee4e2;color:#8b1e16}button:disabled{opacity:.55;cursor:not-allowed}
+main{max-width:1100px;margin:auto;padding:20px 15px 55px}.hero,.panel,.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 4px 18px #102a4d0a}
+.hero{padding:25px;background:linear-gradient(120deg,#fff,#f2f7ff)}h1{font-size:clamp(1.6rem,4vw,2.4rem);margin:4px 0 8px;color:var(--navy)}h2{font-size:1.25rem;color:var(--navy);margin:0 0 12px}h3{margin:5px 0 8px}
+p{line-height:1.55}.muted{color:var(--muted)}.small{font-size:.88rem}.toolbar,.tabs,.actions,.inline{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.toolbar{margin-top:14px}.tabs{margin:18px 0}.tabs button.active{background:var(--navy);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px;margin:16px 0}
+.card .symbol{font-size:1.8rem}.panel{margin:14px 0}.hidden{display:none!important}
+label{display:block;font-size:.92rem;font-weight:650;margin:10px 0 5px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #c7d2e2;border-radius:9px;background:white;color:var(--ink)}
+textarea{min-height:100px;resize:vertical}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.formgrid>div{min-width:0}.notice{padding:11px 13px;border-radius:10px;background:#eef4ff;color:#23466f;margin:10px 0}
+.status{padding:10px 0;color:var(--muted);white-space:pre-wrap}.status.error{color:var(--red)}.status.ok{color:var(--green)}
+.item{padding:13px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item a{color:var(--blue);font-weight:700}
+.badge{display:inline-block;padding:3px 8px;border-radius:99px;background:#eaf1fb;color:#23466f;font-size:.78rem}
+.question{padding:14px;border:1px solid var(--line);border-radius:12px;margin:12px 0}.choice{display:flex;gap:9px;align-items:flex-start;margin:9px 0;font-weight:400}.choice input{width:auto;margin-top:4px}
+footer{text-align:center;padding:25px;color:var(--muted)}.right{margin-left:auto}
+@media(max-width:520px){header{padding:14px}.tabs button{flex:1}.hero{padding:18px}}
+</style>
+</head>
+<body>
+<header><div class="head"><div class="brand">SmartClassroom <b>LK</b></div><div class="inline"><button class="secondary" id="langBtn">සිංහල</button><button id="headerAuth">Student login</button></div></div></header>
+<main>
+<section class="hero">
+<div class="badge" id="tagline">FREE LEARNING FOR SRI LANKAN STUDENTS</div>
+<h1 id="welcome">Learn, practise and grow.</h1>
+<p id="intro" class="muted">Your learning space for notes, past papers, video lessons and quizzes.</p>
+<div class="toolbar"><button id="startBtn">Explore learning</button><span id="whoami" class="muted small"></span></div>
+</section>
+
+<section id="authPanel" class="panel hidden">
+<h2 id="authTitle">Student account</h2>
+<div class="formgrid"><div><label id="nameLabel" for="name">Full name</label><input id="name" autocomplete="name" placeholder="Full name"></div><div><label for="grade" id="gradeLabel">Grade</label><select id="grade"><option value="">Choose grade</option></select></div></div>
+<label for="email">Email address</label><input id="email" type="email" autocomplete="email" placeholder="student@example.com">
+<label for="password">Password</label><input id="password" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters">
+<div class="actions"><button id="signupBtn">Create account</button><button class="secondary" id="signinBtn">Log in</button><button class="secondary hidden" id="cancelAuth">Cancel</button></div>
+<div id="authMsg" class="status" aria-live="polite"></div>
+</section>
+
+<div id="appArea" class="hidden">
+<nav class="tabs" aria-label="Main navigation">
+<button class="active" data-tab="home" id="tabHome">Home</button><button data-tab="materials" id="tabMaterials">Materials</button><button data-tab="quizzes" id="tabQuizzes">Quizzes</button><button data-tab="results" id="tabResults">My results</button><button data-tab="admin" id="tabAdmin" class="hidden">Admin</button><button class="secondary right" id="logoutBtn">Log out</button>
+</nav>
+<section id="view-home" class="view">
+<div class="grid">
+<div class="card"><div class="symbol">📚</div><h3 id="homeMaterials">Learning materials</h3><p class="muted small" id="homeMaterialsText">Find notes and past papers for your grade.</p></div>
+<div class="card"><div class="symbol">🎥</div><h3 id="homeVideos">Video lessons</h3><p class="muted small" id="homeVideosText">Watch lessons shared by teachers.</p></div>
+<div class="card"><div class="symbol">📝</div><h3 id="homeQuizzes">Practice quizzes</h3><p class="muted small" id="homeQuizzesText">Take MCQ quizzes and see your scores.</p></div>
+</div>
+<div class="panel"><h2 id="profileHeading">My learning profile</h2><div id="profileInfo" class="muted">Loading profile…</div></div>
+</section>
+<section id="view-materials" class="view hidden"><div class="panel"><h2 id="materialsHeading">Learning materials</h2><div class="formgrid"><div><label id="filterGradeLabel">Grade</label><select id="filterGrade"></select></div><div><label id="filterTypeLabel">Type</label><select id="filterType"><option value="">All types</option><option value="note">Notes</option><option value="past_paper">Past papers</option><option value="video">Videos</option><option value="other">Other</option></select></div><div><label id="filterSubjectLabel">Subject</label><input id="filterSubject" placeholder="e.g. Science"></div></div><div id="materialsList" class="status">Loading…</div></div></section>
+<section id="view-quizzes" class="view hidden"><div class="panel"><h2 id="quizzesHeading">Available quizzes</h2><div id="quizList" class="status">Loading…</div></div><div id="quizRunner" class="panel hidden"></div></section>
+<section id="view-results" class="view hidden"><div class="panel"><h2 id="resultsHeading">My quiz results</h2><div id="resultsList" class="status">Loading…</div></div></section>
+<section id="view-admin" class="view hidden">
+<div class="notice">Administrator tools are shown only to accounts assigned the admin role by a trusted project administrator. Never make yourself an admin by changing browser code.</div>
+<div class="panel"><h2>Add learning material</h2><form id="resourceForm">
+<div class="formgrid"><div><label>Title (English)</label><input name="title_en" required></div><div><label>Title (Sinhala)</label><input name="title_si"></div><div><label>Grade</label><select name="grade" class="gradeOptions" required></select></div><div><label>Subject</label><input name="subject" required></div><div><label>Type</label><select name="resource_type"><option value="note">Notes</option><option value="past_paper">Past paper</option><option value="video">Video</option><option value="other">Other</option></select></div><div><label>Resource URL</label><input name="url" type="url" placeholder="https://…" required></div></div>
+<label>Description (English)</label><input name="description_en"><label>Description (Sinhala)</label><input name="description_si">
+<label><input name="is_published" type="checkbox" value="true" style="width:auto"> Publish now</label><button type="submit">Save material</button><div id="resourceMsg" class="status"></div></form></div>
+<div class="panel"><h2>Create MCQ quiz</h2><form id="quizForm">
+<div class="formgrid"><div><label>Quiz title (English)</label><input name="title_en" required></div><div><label>Quiz title (Sinhala)</label><input name="title_si"></div><div><label>Grade</label><select name="grade" class="gradeOptions" required></select></div><div><label>Subject</label><input name="subject" required></div></div>
+<label>Description</label><input name="description">
+<label>Questions (JSON format)</label><textarea name="questions" required placeholder='[{"question_en":"2 + 2 = ?","question_si":"2 + 2 = ?","choices_en":["2","3","4","5"],"choices_si":["2","3","4","5"],"correct":2}]'></textarea>
+<p class="muted small">Each question needs four choices. "correct" is the zero-based correct choice index: 0, 1, 2 or 3. Keep the correct answers private.</p>
+<label><input name="is_published" type="checkbox" value="true" style="width:auto"> Publish quiz</label><button type="submit">Create quiz</button><div id="quizMsg" class="status"></div></form></div>
+<div class="panel"><h2>Student accounts</h2><div id="studentList" class="status">Loading…</div></div>
+</section>
+</div>
+<div id="signedOutHint" class="panel"><h2 id="joinHeading">Join SmartClassroom LK</h2><p class="muted" id="joinText">Create your student account to access your learning dashboard, quizzes and results.</p><button id="joinBtn">Register with email</button></div>
+<div id="globalMsg" class="status" aria-live="polite"></div>
+</main>
+<footer>SmartClassroom LK · Learn together, grow together</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* Paste only your Supabase Project URL and anon/publishable key below.
+   NEVER paste a service_role key or any secret key into this public file. */
+const SUPABASE_URL = "";
+const SUPABASE_ANON_KEY = "";
+const configured = SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY.length > 20;
+const db = configured ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
+const $ = id => document.getElementById(id);
+let user=null, profile=null, isAdmin=false, lang="en", currentQuiz=null;
+const grades = Array.from({length:13},(_,i)=>String(i+1));
+function setupGradeOptions(){
+  ["grade","filterGrade"].forEach(id=>{const el=$(id);if(!el)return;el.innerHTML=(id==="filterGrade"?'<option value="">All grades</option>':'<option value="">Choose grade</option>')+grades.map(g=>`<option value="${g}">Grade ${g}</option>`).join("");});
+  document.querySelectorAll(".gradeOptions").forEach(el=>el.innerHTML='<option value="">Choose grade</option>'+grades.map(g=>`<option value="${g}">Grade ${g}</option>`).join(""));
+}
+setupGradeOptions();
+const words={
+en:{tagline:"FREE LEARNING FOR SRI LANKAN STUDENTS",welcome:"Learn, practise and grow.",intro:"Your learning space for notes, past papers, video lessons and quizzes.",login:"Student login",register:"Register with email",home:"Home",materials:"Materials",quizzes:"Quizzes",results:"My results",admin:"Admin",logout:"Log out",join:"Join SmartClassroom LK",joinText:"Create your student account to access your learning dashboard, quizzes and results.",profile:"My learning profile",load:"Loading…",all:"All grades"},
+si:{tagline:"ශ්‍රී ලාංකික සිසුන් සඳහා නොමිලේ අධ්‍යාපනය",welcome:"ඉගෙන ගනිමු, පුහුණු වෙමු, ඉදිරියට යමු.",intro:"සටහන්, පසුගිය ප්‍රශ්න පත්‍ර, වීඩියෝ පාඩම් සහ ප්‍රශ්නාවලි සඳහා ඔබේ ඉගෙනුම් අවකාශය.",login:"ශිෂ්‍ය පිවිසුම",register:"ඊමේල් මඟින් ලියාපදිංචි වන්න",home:"මුල් පිටුව",materials:"ඉගෙනුම් ද්‍රව්‍ය",quizzes:"ප්‍රශ්නාවලි",results:"මගේ ලකුණු",admin:"පරිපාලක",logout:"පිටවන්න",join:"SmartClassroom LK සමඟ එක්වන්න",joinText:"ඔබේ ඉගෙනුම් පිටුව, ප්‍රශ්නාවලි සහ ලකුණු බැලීමට ශිෂ්‍ය ගිණුමක් සාදන්න.",profile:"මගේ ඉගෙනුම් පැතිකඩ",load:"පූරණය වෙමින්…",all:"සියලු ශ්‍රේණි"}
+};
+function setLang(){const w=words[lang];$("tagline").textContent=w.tagline;$("welcome").textContent=w.welcome;$("intro").textContent=w.intro;$("headerAuth").textContent=w.login;$("joinBtn").textContent=w.register;$("tabHome").textContent=w.home;$("tabMaterials").textContent=w.materials;$("tabQuizzes").textContent=w.quizzes;$("tabResults").textContent=w.results;$("tabAdmin").textContent=w.admin;$("logoutBtn").textContent=w.logout;$("joinHeading").textContent=w.join;$("joinText").textContent=w.joinText;$("profileHeading").textContent=w.profile;$("langBtn").textContent=lang==="en"?"සිංහල":"English";document.documentElement.lang=lang==="si"?"si":"en";}
+$("langBtn").onclick=()=>{lang=lang==="en"?"si":"en";setLang();if(user){loadMaterials();loadQuizzes();}};
+setLang();
+function msg(id,text,type=""){const el=$(id);el.textContent=text;el.className="status "+type;}
+function showAuth(){ $("authPanel").classList.remove("hidden");$("authPanel").scrollIntoView({behavior:"smooth"});}
+$("headerAuth").onclick=showAuth;$("joinBtn").onclick=showAuth;$("startBtn").onclick=()=>{if(user)openTab("materials");else showAuth();};
+$("cancelAuth").onclick=()=> $("authPanel").classList.add("hidden");
+$("signupBtn").onclick=async()=>{
+ if(!db){msg("authMsg","Connect Supabase first using the setup guide.","error");return;}
+ const email=$("email").value.trim(),password=$("password").value,name=$("name").value.trim(),grade=$("grade").value;
+ if(!name||!grade){msg("authMsg","Enter your name and choose your grade.","error");return;}
+ if(password.length<8){msg("authMsg","Use a password with at least 8 characters.","error");return;}
+ const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:name,grade}}});
+ msg("authMsg",error?error.message:"Registration submitted. Check your email to confirm your account if email confirmation is enabled.",error?"error":"ok");
+};
+$("signinBtn").onclick=async()=>{
+ if(!db){msg("authMsg","Connect Supabase first using the setup guide.","error");return;}
+ const {error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+ msg("authMsg",error?error.message:"Login successful.",error?"error":"ok");
+};
+$("logoutBtn").onclick=async()=>{if(db)await db.auth.signOut();};
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>openTab(b.dataset.tab));
+function openTab(tab){document.querySelectorAll(".view").forEach(v=>v.classList.add("hidden"));$("view-"+tab).classList.remove("hidden");document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));if(tab==="materials")loadMaterials();if(tab==="quizzes")loadQuizzes();if(tab==="results")loadResults();if(tab==="admin"&&isAdmin)loadStudents();}
+async function refreshSession(){
+ if(!db){$("globalMsg").textContent="Setup needed: create a Supabase project, run schema.sql, then add your Project URL and anon/publishable key to this file.";return;}
+ const {data:{session}}=await db.auth.getSession();await onSession(session);
+ db.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>onSession(session),0);});
+}
+async function onSession(session){
+ user=session?.user||null;
+ $("appArea").classList.toggle("hidden",!user);$("signedOutHint").classList.toggle("hidden",!!user);
+ $("authPanel").classList.add("hidden");
+ if(!user){$("whoami").textContent="";return;}
+ const {data:prof}=await db.from("profiles").select("full_name,grade").eq("id",user.id).maybeSingle();
+ profile=prof;isAdmin=user.app_metadata?.role==="admin";
+ $("whoami").textContent=(profile?.full_name||user.email)+" · "+(profile?.grade?`Grade ${profile.grade}`:"");
+ $("tabAdmin").classList.toggle("hidden",!isAdmin);
+ $("profileInfo").textContent=`Name: ${profile?.full_name||"Not set"} | Grade: ${profile?.grade||"Not set"} | Email: ${user.email}`;
+ openTab("home");
+}
+async function loadMaterials(){
+ if(!db)return;const grade=$("filterGrade").value, type=$("filterType").value, subject=$("filterSubject").value.trim();
+ let q=db.from("resources").select("id,title_en,title_si,description_en,description_si,resource_type,grade,subject,url").eq("is_published",true).order("created_at",{ascending:false});
+ if(grade)q=q.eq("grade",grade);if(type)q=q.eq("resource_type",type);if(subject)q=q.ilike("subject",`%${subject}%`);
+ const {data,error}=await q;const box=$("materialsList");box.innerHTML="";
+ if(error){box.textContent="Could not load materials. Check your database setup.";return;}
+ if(!data?.length){box.textContent="No published materials found for these filters.";return;}
+ data.forEach(r=>{const d=document.createElement("div");d.className="item";const h=document.createElement("h3");h.textContent=lang==="si"&&r.title_si?r.title_si:r.title_en;const p=document.createElement("p");p.className="muted small";p.textContent=[`Grade ${r.grade}`,r.subject,r.resource_type,(lang==="si"?r.description_si:r.description_en)].filter(Boolean).join(" · ");const a=document.createElement("a");a.href=r.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=lang==="si"?"විවෘත කරන්න":"Open material";d.append(h,p,a);box.append(d);});
+}
+["filterGrade","filterType"].forEach(id=>$(id).addEventListener("change",loadMaterials));$("filterSubject").addEventListener("input",()=>{clearTimeout(window.subjectTimer);window.subjectTimer=setTimeout(loadMaterials,350);});
+async function loadQuizzes(){
+ if(!db)return;const {data,error}=await db.from("quizzes").select("id,title_en,title_si,description,grade,subject").eq("is_published",true).order("created_at",{ascending:false});const box=$("quizList");box.innerHTML="";
+ if(error){box.textContent="Could not load quizzes.";return;}if(!data?.length){box.textContent="No published quizzes yet.";return;}
+ data.forEach(q=>{const d=document.createElement("div");d.className="item";const h=document.createElement("h3");h.textContent=lang==="si"&&q.title_si?q.title_si:q.title_en;const p=document.createElement("p");p.className="muted small";p.textContent=[`Grade ${q.grade}`,q.subject,q.description].filter(Boolean).join(" · ");const b=document.createElement("button");b.textContent=lang==="si"?"ප්‍රශ්නාවලිය ආරම්භ කරන්න":"Start quiz";b.onclick=()=>startQuiz(q);d.append(h,p,b);box.append(d);});
+}
+async function startQuiz(quiz){
+ const {data,error}=await db.from("quiz_questions_public").select("id,prompt_en,prompt_si,choices_en,choices_si,position").eq("quiz_id",quiz.id).order("position");
+ if(error||!data?.length){msg("globalMsg","Could not load quiz questions.");return;}
+ currentQuiz={quiz,questions:data};const box=$("quizRunner");box.classList.remove("hidden");box.innerHTML="";
+ const h=document.createElement("h2");h.textContent=lang==="si"&&quiz.title_si?quiz.title_si:quiz.title_en;box.append(h);
+ const form=document.createElement("form");form.id="attemptForm";
+ data.forEach((q,i)=>{const field=document.createElement("fieldset");field.className="question";const legend=document.createElement("legend");legend.textContent=`${i+1}. ${lang==="si"&&q.prompt_si?q.prompt_si:q.prompt_en}`;field.append(legend);const choices=lang==="si"&&q.choices_si?.length?q.choices_si:q.choices_en;choices.forEach((choice,j)=>{const label=document.createElement("label");label.className="choice";const input=document.createElement("input");input.type="radio";input.name="q_"+q.id;input.value=j;input.required=true;const span=document.createElement("span");span.textContent=choice;label.append(input,span);field.append(label);});form.append(field);});
+ const submit=document.createElement("button");submit.type="submit";submit.textContent=lang==="si"?"පිළිතුරු යවන්න":"Submit answers";form.append(submit);form.onsubmit=submitQuiz;box.append(form);box.scrollIntoView({behavior:"smooth"});
+}
+async function submitQuiz(e){
+ e.preventDefault();if(!currentQuiz)return;const answers={};currentQuiz.questions.forEach(q=>{const selected=document.querySelector(`input[name="q_${q.id}"]:checked`);if(selected)answers[q.id]=Number(selected.value);});
+ const {data,error}=await db.rpc("submit_quiz",{p_quiz_id:currentQuiz.quiz.id,p_answers:answers});
+ if(error){msg("globalMsg","Could not submit quiz: "+error.message,"error");return;}
+ $("quizRunner").classList.add("hidden");const result=Array.isArray(data)?data[0]:data;msg("globalMsg",`Your score: ${result.score} / ${result.total_questions}`,"ok");currentQuiz=null;openTab("results");
+}
+async function loadResults(){
+ const {data,error}=await db.from("quiz_attempts").select("id,quiz_title,score,total_questions,created_at").order("created_at",{ascending:false}).limit(50);const box=$("resultsList");box.innerHTML="";
+ if(error){box.textContent="Could not load results.";return;}if(!data?.length){box.textContent="You have not completed any quizzes yet.";return;}
+ data.forEach(a=>{const d=document.createElement("div");d.className="item";const h=document.createElement("strong");h.textContent=a.quiz_title;const p=document.createElement("p");p.className="muted small";p.textContent=`Score: ${a.score}/${a.total_questions} · ${new Date(a.created_at).toLocaleString()}`;d.append(h,p);box.append(d);});
+}
+$("resourceForm").onsubmit=async e=>{
+ e.preventDefault();if(!isAdmin)return;const f=new FormData(e.target),v=Object.fromEntries(f.entries());v.is_published=f.get("is_published")==="true";delete v.is_published;v.is_published=f.has("is_published");
+ const {error}=await db.from("resources").insert(v);msg("resourceMsg",error?error.message:"Material saved.",error?"error":"ok");if(!error)e.target.reset();
+};
+$("quizForm").onsubmit=async e=>{
+ e.preventDefault();if(!isAdmin)return;const f=new FormData(e.target),v=Object.fromEntries(f.entries());let qs;
+ try{qs=JSON.parse(v.questions);if(!Array.isArray(qs)||!qs.length)throw Error("Add at least one question.");for(const q of qs){if(!q.question_en||!Array.isArray(q.choices_en)||q.choices_en.length!==4||!Number.isInteger(q.correct)||q.correct<0||q.correct>3)throw Error("Each question needs question_en, four choices_en and correct index 0–3.");}}catch(err){msg("quizMsg","Invalid question JSON: "+err.message,"error");return;}
+ const {data:quiz,error}=await db.from("quizzes").insert({title_en:v.title_en,title_si:v.title_si,description:v.description,grade:v.grade,subject:v.subject,is_published:f.has("is_published")}).select("id").single();
+ if(error){msg("quizMsg",error.message,"error");return;}
+ const rows=qs.map((q,i)=>({quiz_id:quiz.id,prompt_en:q.question_en,prompt_si:q.question_si||"",choices_en:q.choices_en,choices_si:q.choices_si||q.choices_en,correct_index:q.correct,position:i+1}));
+ const result=await db.from("quiz_questions").insert(rows);if(result.error){msg("quizMsg","Quiz created but questions failed: "+result.error.message,"error");return;}
+ msg("quizMsg","Quiz created successfully.","ok");e.target.reset();
+};
+async function loadStudents(){
+ const {data,error}=await db.from("profiles").select("full_name,grade,created_at").order("created_at",{ascending:false}).limit(100);const box=$("studentList");box.innerHTML="";
+ if(error){box.textContent="Student list unavailable.";return;}if(!data?.length){box.textContent="No student profiles yet.";return;}
+ data.forEach(s=>{const d=document.createElement("div");d.className="item";d.textContent=`${s.full_name||"Student"} · Grade ${s.grade||"—"}`;box.append(d);});
+}
+refreshSession();
+</script>
+</body></html>
